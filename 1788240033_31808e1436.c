@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Singleton Pattern
+typedef struct {
+    int data;
+} Singleton;
+
+Singleton* getInstance() {
+    static Singleton instance;
+    return &instance;
+}
+
+void setData(Singleton* instance, int value) {
+    instance->data = value;
+}
+
+int getData(Singleton* instance) {
+    return instance->data;
+}
+
+int main() {
+    srand(time(NULL));
+
+    Singleton* instance = getInstance();
+    int value = rand() % 100;
+    setData(instance, value);
+
+    printf("Data: %d\n", getData(instance));
+
+    return 0;
+}

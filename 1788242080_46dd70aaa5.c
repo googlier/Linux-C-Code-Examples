@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define ARRAY_SIZE 100
+
+typedef struct {
+    int *data;
+    int size;
+} Array;
+
+Array create_array(int size) {
+    Array arr;
+    arr.data = (int *)malloc(size * sizeof(int));
+    arr.size = size;
+    for (int i = 0; i < size; i++) {
+        arr.data[i] = rand() % 1000;
+    }
+    return arr;
+}
+
+void print_array(Array arr) {
+    for (int i = 0; i < arr.size; i++) {
+        printf("%d ", arr.data[i]);
+    }
+    printf("\n");
+}
+
+void quick_sort(int arr[], int low, int high) {
+    if (low < high) {
+        int pivot = arr[high];
+        int i = (low - 1);
+        for (int j = low; j <= high - 1; j++) {
+            if (arr[j] < pivot) {
+                i++;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        int pi = i + 1;
+        quick_sort(arr, low, pi - 1);
+        quick_sort(arr, pi + 1, high);
+    }
+}
+
+int main() {
+    srand(time(NULL));
+    Array arr = create_array(ARRAY_SIZE);
+    printf("Original array: ");
+    print_array(arr);
+    quick_sort(arr.data, 0, arr.size - 1);
+    printf("Sorted array: ");
+    print_array(arr);
+    free(arr.data);
+    return 0;
+}
