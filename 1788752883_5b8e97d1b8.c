@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Singleton Pattern
+#define MAX_CONNECTIONS 5
+
+typedef struct {
+    int connections[MAX_CONNECTIONS];
+    int count;
+} ConnectionManager;
+
+ConnectionManager* getInstance() {
+    static ConnectionManager instance;
+    return &instance;
+}
+
+void connect(int id) {
+    ConnectionManager* manager = getInstance();
+    if (manager->count < MAX_CONNECTIONS) {
+        manager->connections[manager->count] = id;
+        manager->count++;
+        printf("Connection %d established\n", id);
+    } else {
+        printf("Maximum connections reached\n");
+    }
+}
+
+void disconnect(int id) {
+    ConnectionManager* manager = getInstance();
+    for (int i = 0; i < manager->count; i++) {
+        if (manager->connections[i] == id) {
+            manager->connections[i] = manager->connections[manager->count - 1];
+            manager->count--;
+            printf("Connection %d disconnected\n", id);
+            return;
+        }
+    }
+    printf("Connection %d not found\n", id);
+}
+
+int main() {
+    srand(time(0));
+    for (int i = 0; i < 10; i++) {
+        connect(rand() % 100);
+        disconnect(rand() % 100);
+    }
+    return 0;
+}

@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// Singleton Design Pattern
+typedef struct {
+    int data;
+} Singleton;
+
+Singleton* getInstance() {
+    static Singleton instance;
+    static int initialized = 0;
+    if (!initialized) {
+        instance.data = rand() % 100;
+        initialized = 1;
+    }
+    return &instance;
+}
+
+// Factory Design Pattern
+typedef struct {
+    int (*create)(int);
+} Factory;
+
+int createObject(int value) {
+    return value * 2;
+}
+
+Factory factory = {
+    .create = createObject
+};
+
+int main() {
+    srand(time(NULL));
+    
+    // Singleton usage
+    Singleton* singletonInstance = getInstance();
+    printf("Singleton Data: %d\n", singletonInstance->data);
+    
+    // Factory usage
+    int factoryOutput = factory.create(5);
+    printf("Factory Output: %d\n", factoryOutput);
+    
+    return 0;
+}

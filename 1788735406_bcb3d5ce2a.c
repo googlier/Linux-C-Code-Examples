@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+void swap(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] > arr[j+1]) {
+                swap(&arr[j], &arr[j+1]);
+            }
+        }
+    }
+}
+
+int binarySearch(int arr[], int l, int r, int x) {
+    if (r >= l) {
+        int mid = l + (r - l) / 2;
+        if (arr[mid] == x) return mid;
+        if (arr[mid] > x) return binarySearch(arr, l, mid - 1, x);
+        return binarySearch(arr, mid + 1, r, x);
+    }
+    return -1;
+}
+
+int main() {
+    srand(time(0));
+    int n = rand() % 10 + 5;
+    int arr[n];
+    for (int i = 0; i < n; i++) {
+        arr[i] = rand() % 100;
+    }
+    bubbleSort(arr, n);
+    int x = arr[rand() % n];
+    int result = binarySearch(arr, 0, n-1, x);
+    if (result == -1) {
+        printf("Element not present in array\n");
+    } else {
+        printf("Element is present at index %d\n", result);
+    }
+    return 0;
+}

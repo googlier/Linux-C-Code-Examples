@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define MAX_NAME_LENGTH 50
+
+typedef struct {
+    char name[MAX_NAME_LENGTH];
+    int age;
+} Person;
+
+typedef struct Node {
+    Person data;
+    struct Node* next;
+} Node;
+
+typedef struct {
+    Node* head;
+} LinkedList;
+
+void init(LinkedList* list) {
+    list->head = NULL;
+}
+
+void insert(LinkedList* list, Person person) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
+    newNode->data = person;
+    newNode->next = list->head;
+    list->head = newNode;
+}
+
+void printList(LinkedList* list) {
+    Node* current = list->head;
+    while (current != NULL) {
+        printf("Name: %s, Age: %d\n", current->data.name, current->data.age);
+        current = current->next;
+    }
+}
+
+void freeList(LinkedList* list) {
+    Node* current = list->head;
+    while (current != NULL) {
+        Node* next = current->next;
+        free(current);
+        current = next;
+    }
+    list->head = NULL;
+}
+
+int main() {
+    srand(time(NULL));
+
+    LinkedList list;
+    init(&list);
+
+    for (int i = 0; i < 5; i++) {
+        Person person;
+        snprintf(person.name, MAX_NAME_LENGTH, "Person%d", i);
+        person.age = rand() % 100;
+        insert(&list, person);
+    }
+
+    printList(&list);
+
+    freeList(&list);
+
+    return 0;
+}

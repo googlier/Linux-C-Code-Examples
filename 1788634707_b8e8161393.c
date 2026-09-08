@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MAX 100
+
+// Singleton Design Pattern
+typedef struct Singleton {
+    int data;
+    struct Singleton *instance;
+} Singleton;
+
+Singleton* getInstance() {
+    static Singleton* instance = NULL;
+    if (instance == NULL) {
+        instance = (Singleton*)malloc(sizeof(Singleton));
+        instance->instance = instance;
+        instance->data = rand() % MAX;
+    }
+    return instance;
+}
+
+// Factory Design Pattern
+typedef struct Shape {
+    void (*draw)(void);
+} Shape;
+
+typedef struct Circle {
+    void (*draw)(void);
+} Circle;
+
+void drawCircle(void) {
+    printf("Drawing Circle\n");
+}
+
+Circle* createCircle() {
+    Circle* circle = (Circle*)malloc(sizeof(Circle));
+    circle->draw = drawCircle;
+    return circle;
+}
+
+int main() {
+    srand(time(0));
+
+    // Singleton
+    Singleton* singleton = getInstance();
+    printf("Singleton data: %d\n", singleton->data);
+
+    // Factory
+    Shape* shape = (Shape*)createCircle();
+    shape->draw();
+
+    return 0;
+}
